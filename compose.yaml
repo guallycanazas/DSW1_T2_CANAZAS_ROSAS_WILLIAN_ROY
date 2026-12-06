@@ -31,8 +31,10 @@ services:
     volumes:
       - ./SQL:/scripts:ro
     entrypoint: ["/bin/bash", "-c"]
-    command: >-
-      /opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -i /scripts/01_BaseDatosYProcedimientos.sql
+    command:
+      - >-
+        until /opt/mssql-tools18/bin/sqlcmd -S tcp:sqlserver,1433 -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" >/dev/null 2>&1; do sleep 2; done;
+        /opt/mssql-tools18/bin/sqlcmd -S tcp:sqlserver,1433 -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -i /scripts/01_BaseDatosYProcedimientos.sql
     restart: "no"
 
   web:
