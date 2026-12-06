@@ -1,0 +1,75 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 0;
+  background: #f5f7fb;
+}
+
+.navbar-brand {
+  letter-spacing: .01em;
+}
+
+.form-shell {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.detail-shell {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.empty-icon {
+  color: #8b9bb4;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: 1rem;
+  background: #f5f7fb;
+  border-radius: .5rem;
+}
+
+.detail-item span {
+  color: #6c757d;
+  font-size: .875rem;
+}
+
+.table > :not(caption) > * > * {
+  padding-top: .9rem;
+  padding-bottom: .9rem;
+}
+
+footer {
+  min-height: 54px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

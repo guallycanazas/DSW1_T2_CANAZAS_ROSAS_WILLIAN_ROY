@@ -1,0 +1,42 @@
+@model DSW1_T2_CANAZAS_ROSAS_WILLIAN_ROY.Models.Vehiculo
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="row g-3">
+    <div class="col-12 col-md-6">
+        <label asp-for="Placa" class="form-label fw-semibold"></label>
+        <input asp-for="Placa" class="form-control" maxlength="10" placeholder="Ej. ABC-123" />
+        <span asp-validation-for="Placa" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="Marca" class="form-label fw-semibold"></label>
+        <input asp-for="Marca" class="form-control" maxlength="60" placeholder="Marca del vehículo" />
+        <span asp-validation-for="Marca" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="Modelo" class="form-label fw-semibold"></label>
+        <input asp-for="Modelo" class="form-control" maxlength="60" placeholder="Modelo del vehículo" />
+        <span asp-validation-for="Modelo" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="Anio" class="form-label fw-semibold"></label>
+        <input asp-for="Anio" type="number" min="1886" max="@(DateTime.Now.Year + 1)" class="form-control" />
+        <span asp-validation-for="Anio" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="Precio" class="form-label fw-semibold"></label>
+        <div class="input-group">
+            <span class="input-group-text">S/</span>
+            <input asp-for="Precio" type="number" min="0.01" step="0.01" class="form-control" />
+        </div>
+        <span asp-validation-for="Precio" class="text-danger small"></span>
+    </div>
+    <div class="col-12 col-md-6">
+        <label asp-for="Estado" class="form-label fw-semibold"></label>
+        <select asp-for="Estado" class="form-select">
+            <option value="Disponible">Disponible</option>
+            <option value="Reservado">Reservado</option>
+            <option value="Mantenimiento">Mantenimiento</option>
+        </select>
+        <span asp-validation-for="Estado" class="text-danger small"></span>
+    </div>
+</div>

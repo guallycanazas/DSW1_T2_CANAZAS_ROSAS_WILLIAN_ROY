@@ -1,0 +1,65 @@
+@model DSW1_T2_CANAZAS_ROSAS_WILLIAN_ROY.Models.Vehiculo
+
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+    var claseEstado = Model.Estado switch
+    {
+        "Disponible" => "text-bg-success",
+        "Reservado" => "text-bg-warning",
+        _ => "text-bg-secondary"
+    };
+}
+
+<div class="detail-shell">
+    <a asp-action="Index" class="text-decoration-none small">← Volver al listado</a>
+
+    @if (ViewBag.Mensaje is string mensaje)
+    {
+        <div class="alert alert-success mt-3" role="alert">@mensaje</div>
+    }
+    @if (ViewBag.Error is string error)
+    {
+        <div class="alert alert-danger mt-3" role="alert">@error</div>
+    }
+
+    <section class="card border-0 shadow-sm mt-3">
+        <div class="card-body p-4 p-md-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+                <div>
+                    <p class="text-uppercase text-primary fw-semibold small mb-1">Vehículo #@Model.Id</p>
+                    <h1 class="display-6 fw-bold mb-1">@Model.Marca @Model.Modelo</h1>
+                    <p class="text-secondary mb-0">Placa <span class="font-monospace fw-semibold">@Model.Placa</span></p>
+                </div>
+                <div><span class="badge fs-6 @claseEstado">@Model.Estado</span></div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-4"><div class="detail-item"><span>Año</span><strong>@Model.Anio</strong></div></div>
+                <div class="col-6 col-md-4"><div class="detail-item"><span>Precio</span><strong>S/ @Model.Precio.ToString("N2")</strong></div></div>
+                <div class="col-12 col-md-4"><div class="detail-item"><span>Disponibilidad</span><strong>@Model.Estado</strong></div></div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row flex-wrap gap-2">
+                <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-outline-primary">Editar datos</a>
+                @if (Model.Estado == "Disponible")
+                {
+                    <form asp-action="Reservar" asp-route-id="@Model.Id" method="post"
+                          onsubmit="return confirm('¿Desea reservar este vehículo?');">
+                        <button type="submit" class="btn btn-primary">Reservar vehículo</button>
+                    </form>
+                }
+                else if (Model.Estado == "Reservado")
+                {
+                    <form asp-action="FinalizarReserva" asp-route-id="@Model.Id" method="post"
+                          onsubmit="return confirm('¿Confirma que desea finalizar la reserva y liberar el vehículo?');">
+                        <button type="submit" class="btn btn-success">Finalizar reserva</button>
+                    </form>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-secondary" disabled>No disponible para reserva</button>
+                }
+            </div>
+        </div>
+    </section>
+</div>
